@@ -1,9 +1,10 @@
 # Agentic development template
 
 This template is designed to help you create an agentic development
-environment for your projects. It is based on the dark-factory model, which
-emphasizes the use of autonomous agents to manage and execute tasks in a
-development workflow.
+environment for your projects. It uses autonomous agents to manage and
+execute the tasks in the development workflow. The workflow skills in
+[`.agents/skills/`](.agents/skills/) define how the agents plan, implement,
+review, and document a change.
 
 ## How to Use This Template
 
@@ -18,9 +19,38 @@ development workflow.
 3. Work with your agent to iteratively define the requirements for what the
    system should do, and how it should behave. These requirements will be
    expressed in EARS (Easy Approach to Requirements Syntax) and will drive the
-   creation of Gherkin feature files and step definitions. The team of agents
-   will then implement the system to satisfy these requirements, and verify
-   that the implementation meets the requirements.
+   creation of Gherkin feature files and step definitions. The
+   `workflow-software-development` skill will guide your agent to implement
+   the system to satisfy these requirements, verify that the implementation
+   meets the requirements, review the change, and keep the documentation in
+   sync.
+
+## Skills and agents
+
+This repository ships the following workflow skills in
+[`.agents/skills/`](.agents/skills/):
+
+- `workflow-software-development`: plan, implement, test, document, and
+  review a change.
+- `workflow-software-review`: review a change in ordered passes, from
+  fresh-eyes correctness to documentation truth.
+- `workflow-technical-writing`: write and update technical documentation.
+- `eliciting-requirements`: turn goals and feature requests into precise
+  EARS requirements. Vendored from `redhat-et/ProtoBot` and tracked in
+  [`skills-lock.json`](skills-lock.json).
+
+The subagents these workflows use are defined in
+[`.agents/agents/`](.agents/agents/) and mirrored into
+[`.opencode/agents/`](.opencode/agents/):
+
+- `senior-developer`: writes and updates source code, and writes tests.
+- `test-engineer`: reviews correctness, compatibility, security, and
+  requirements.
+- `technical-writer`: writes and updates documentation.
+- `editor`: proofreads and fact-checks writing.
+
+The workflows also use the built-in `general` and `explore` subagents that
+the agent harness provides.
 
 ## Initial set of requirements
 
