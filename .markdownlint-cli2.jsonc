@@ -1,0 +1,7 @@
+{
+  // Vendored third-party skills are kept verbatim from upstream and are
+  // not linted.
+  "ignores": [
+    ".agents/skills/asd-ste100/**"
+  ]
+}

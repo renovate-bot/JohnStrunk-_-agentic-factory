@@ -62,10 +62,16 @@ The development workflows are defined as skills in
 - **[`workflow-software-review`](.agents/skills/workflow-software-review/SKILL.md)** —
   Use to review a change, local diff, or pull request (PR), or to run a
   fresh-eyes review. Runs a fixed set of passes on the same head revision,
-  from local CodeRabbit output to documentation truth.
+  in order.
 - **[`workflow-technical-writing`](.agents/skills/workflow-technical-writing/SKILL.md)** —
   Use to write and update technical documentation, including user guides,
   API references, and internal documentation.
+- **[`review-pr`](.agents/skills/review-pr/SKILL.md)** —
+  Fetch a pull request, run `workflow-software-review` in PR mode, and
+  format the review output. Use when asked to review a PR.
+- **[`asd-ste100`](.agents/skills/asd-ste100/SKILL.md)** —
+  Rewrite ambiguous English into ASD-STE100 Simplified Technical English.
+  All English writing in this repository conforms to it.
 
 The `eliciting-requirements` skill from `redhat-et/ProtoBot` is vendored in
 [`.agents/skills/eliciting-requirements/`](.agents/skills/eliciting-requirements/)

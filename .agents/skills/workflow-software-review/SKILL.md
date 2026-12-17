@@ -1,6 +1,6 @@
 ---
 name: workflow-software-review
-description: Use this workflow to review a change, local diff, or pull request (PR), or to run a fresh-eyes review. The workflow-software-development skill uses this workflow.
+description: Use this workflow to review a change, local diff, or pull request (PR), or to run a fresh-eyes review. The workflow-software-development and review-pr skills use this workflow.
 ---
 
 # Software Review
@@ -14,8 +14,8 @@ This workflow supports two entry modes:
 
 - **Local diff mode:** Runs before a PR exists. The
   `workflow-software-development` skill calls this mode.
-- **PR mode:** Runs on an open PR. The calling skill or user supplies the
-  fetched PR inputs.
+- **PR mode:** Runs on an open PR. The `review-pr` skill calls this mode and
+  supplies the fetched PR inputs.
 
 Both modes run identical passes. Only the inputs and the output target differ.
 Set the session title emoji to 🔍 while the review runs.
@@ -54,8 +54,8 @@ finding that contradicts a recorded decision escalates under Section 6. A
 decision-aware pass applies the rejection rule in Section 6. Do not reject a
 finding silently.
 
-In PR mode, the decision set that the calling skill derives from the PR
-description and the linked issue replaces source (a).
+In PR mode, the decision set that `review-pr` derives from the PR description
+and the linked issue replaces source (a).
 
 Read the full diff. Then read every file that the diff cites or depends on. For
 design documents, read the sibling documents end to end. Contradictions live in
@@ -65,17 +65,6 @@ link against its target.
 ## 4. Passes, in order
 
 Run each pass in order on the same head revision.
-
-### Pass 0: Local CodeRabbit review (`general`)
-
-- **Owner:** `general`
-- **Ground owned:** Automated branch-diff review findings from CodeRabbit.
-
-Run `coderabbit review --agent` on the branch diff. Address each finding, or
-record why it does not apply. If the `coderabbit` command is missing or not
-authenticated, skip this pass and record the skip in the review record. If no
-local checkout of the head SHA exists, skip this pass and record the skip in the
-review record. Do not install `coderabbit` silently.
 
 ### Pass 1: Fresh-eyes red-team review (`test-engineer`)
 
@@ -93,9 +82,10 @@ Instruct it to challenge the premises, the spec-versus-reality gap,
 the documentation claims about behavior, and the test evidence. Name the
 external requirement source it graded against.
 
-Do not spawn the retired acceptance, code, compatibility, or security
-reviewers. Report findings under **Critical**, **Major**, and **Minor**, with
-`file:line` evidence.
+Use the review-document and comment format from `review-pr`. Do not use its
+Fetch or Invoke steps. Do not spawn the retired acceptance, code,
+compatibility, or security reviewers. Report findings under **Critical**,
+**Major**, and **Minor**, with `file:line` evidence.
 
 ### Pass 2: Acceptance criteria and scope (`test-engineer`)
 
@@ -382,8 +372,7 @@ Write the review record to a path that matches the entry mode:
 
 - **Local diff mode:** Write the review record to `review-local.md` in the
   repository root. Do not commit it.
-- **PR mode:** Write the review record to the path that the calling skill
-  defines.
+- **PR mode:** Write the review record to the path that `review-pr` defines.
 
 Include these items in the review record:
 

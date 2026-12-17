@@ -35,6 +35,10 @@ This repository ships the following workflow skills in
 - `workflow-software-review`: review a change in ordered passes, from
   fresh-eyes correctness to documentation truth.
 - `workflow-technical-writing`: write and update technical documentation.
+- `review-pr`: fetch a pull request, run `workflow-software-review` in PR
+  mode, and format the review output.
+- `asd-ste100`: rewrite ambiguous English into ASD-STE100 Simplified
+  Technical English. Vendored from `danyuchn/asd-ste100-skill`.
 - `eliciting-requirements`: turn goals and feature requests into precise
   EARS requirements. Vendored from `redhat-et/ProtoBot` and tracked in
   [`skills-lock.json`](skills-lock.json).
