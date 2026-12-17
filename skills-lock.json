@@ -9,7 +9,8 @@
       "sourceType": "github"
     },
     "eliciting-requirements": {
-      "computedHash": "6b4a3ba1a1e6690c21ced8f5098a4b00b307ef96bc119e2a905016b3359e67d3",
+      "commit": "7b098387fa81837e1f540e32d8e240eedc39e363",
+      "computedHash": "53ddd329f2afe744994167a7796d40b2ffe2f6ddf4b1a0a2d1f0dfee6866a1fa",
       "skillPath": ".agents/skills/eliciting-requirements/SKILL.md",
       "source": "redhat-et/ProtoBot",
       "sourceType": "github"
