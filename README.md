@@ -17,13 +17,13 @@ review, and document a change.
    overall system architecture, including the components, interfaces, and data
    flows.
 3. Work with your agent to iteratively define the requirements for what the
-   system should do, and how it should behave. These requirements will be
-   expressed in EARS (Easy Approach to Requirements Syntax) and will drive the
-   creation of Gherkin feature files and step definitions. The
-   `workflow-software-development` skill will guide your agent to implement
-   the system to satisfy these requirements, verify that the implementation
-   meets the requirements, review the change, and keep the documentation in
-   sync.
+   system should do, and how it should behave. The `eliciting-requirements`
+   skill drives this: the requirements will be expressed in EARS (Easy
+   Approach to Requirements Syntax) and will drive the creation of Gherkin
+   feature files and step definitions. The `workflow-software-development`
+   skill will guide your agent to implement the system to satisfy these
+   requirements, verify that the implementation meets the requirements,
+   review the change, and keep the documentation in sync.
 
 ## Skills and agents
 
@@ -38,23 +38,28 @@ This repository ships the following workflow skills in
 - `review-pr`: fetch a pull request, run `workflow-software-review` in PR
   mode, and format the review output.
 - `asd-ste100`: rewrite ambiguous English into ASD-STE100 Simplified
-  Technical English. Vendored from `danyuchn/asd-ste100-skill`.
+  Technical English. Vendored from `danyuchn/asd-ste100-skill` and tracked
+  in [`skills-lock.json`](skills-lock.json).
 - `eliciting-requirements`: turn goals and feature requests into precise
   EARS requirements. Vendored from `redhat-et/ProtoBot` and tracked in
-  [`skills-lock.json`](skills-lock.json).
+  [`skills-lock.json`](skills-lock.json). Restore the locked skills with
+  `npx skills install --frozen-lockfile`.
 
 The subagents these workflows use are defined in
-[`.agents/agents/`](.agents/agents/) and mirrored into
-[`.opencode/agents/`](.opencode/agents/):
+[`.agents/agents/`](.agents/agents/). Antigravity/agy discovers workspace
+agents there:
 
 - `senior-developer`: writes and updates source code, and writes tests.
 - `test-engineer`: reviews correctness, compatibility, security, and
   requirements.
 - `technical-writer`: writes and updates documentation.
 - `editor`: proofreads and fact-checks writing.
+- `general`: executes arbitrary tasks, such as running tests and reporting
+  back.
+- `explore`: read-only investigation of the codebase and documentation.
 
-The workflows also use the built-in `general` and `explore` subagents that
-the agent harness provides.
+Antigravity/agy does not ship `general` or `explore` as built-ins, so this
+repository defines them.
 
 ## Initial set of requirements
 

@@ -2,8 +2,8 @@
 
 ## Development methodology
 
-This repository is structured as a spec-driven workflow. All system
-behavior, configuration, and code is defined via the specifications in
+This repository is structured as a spec-driven, dark-factory workflow. All
+system behavior, configuration, and code is defined via the specifications in
 the `features` directory.
 
 ### Authoritative artifacts
@@ -23,10 +23,9 @@ specification of the system:
   the system's features, written in Gherkin syntax, and the step definitions.
   See [`/features/AGENTS.md`](features/AGENTS.md) for the authoritative format,
   tagging requirements, and directory layout.
-- [`/AGENTS.md`](AGENTS.md), [`/.agents/**`](.agents), and
-  [`/.opencode/**`](.opencode) - These files contain the development
-  methodology and the definitions of the agents that develop and test the
-  system.
+- [`/AGENTS.md`](AGENTS.md) and [`/.agents/**`](.agents) - These files
+  contain the development methodology and the definitions of the agents that
+  develop and test the system.
 
 ### Incremental development vs. Clean-room regeneration
 
@@ -71,15 +70,18 @@ The development workflows are defined as skills in
   format the review output. Use when asked to review a PR.
 - **[`asd-ste100`](.agents/skills/asd-ste100/SKILL.md)** —
   Rewrite ambiguous English into ASD-STE100 Simplified Technical English.
-  All English writing in this repository conforms to it.
+  All English writing in this repository conforms to it. Vendored from
+  `danyuchn/asd-ste100-skill` and tracked in
+  [`skills-lock.json`](skills-lock.json).
 
 The `eliciting-requirements` skill from `redhat-et/ProtoBot` is vendored in
 [`.agents/skills/eliciting-requirements/`](.agents/skills/eliciting-requirements/)
-and tracked in [`skills-lock.json`](skills-lock.json).
+and tracked in [`skills-lock.json`](skills-lock.json). Restore the locked
+skills with `npx skills install --frozen-lockfile`.
 
-Specialized subagents are defined in [`.agents/agents/`](.agents/agents/) and
-mirrored in [`.opencode/agents/`](.opencode/agents/) for compatibility with
-both Antigravity and OpenCode v2. The workflow skills use these subagents:
+Specialized subagents are defined in [`.agents/agents/`](.agents/agents/).
+Antigravity/agy discovers workspace agents there. The workflow skills use
+these subagents:
 
 1. **[`senior-developer`](.agents/agents/senior-developer.md)** —
    Implementation agent:
@@ -109,22 +111,43 @@ both Antigravity and OpenCode v2. The workflow skills use these subagents:
      `workflow-software-review` (Pass 6), and `workflow-technical-writing`
      (Review phase).
 
-The workflow skills also use the built-in `general` and `explore` subagents.
-The agent harness provides them. They are not defined in this repository.
+5. **[`general`](.agents/agents/general.md)** — General-purpose agent:
+   - Executes arbitrary tasks: runs tests, executes the artifact, and
+     reports results.
+   - Used by `workflow-software-development` (Implement phase verification).
+
+6. **[`explore`](.agents/agents/explore.md)** — Exploration agent:
+   - Read-only investigation of the codebase, dependencies, and
+     documentation.
+   - Used by `workflow-software-development` and `workflow-technical-writing`
+     (Research phase).
+
+Antigravity/agy does not provide `general` or `explore` as built-ins, so
+this repository defines them. Every subagent the workflow skills name is
+defined here.
 
 ### Development workflow
 
-1. **Develop:** Use the `workflow-software-development` skill. Work through
-   the Research, Clarify, Implement, Documentation, and Review phases in
-   sequence.
-2. **Capture requirements:** Express requirements as EARS rules and Gherkin
-   feature files under `features/`, per
-   [`features/AGENTS.md`](features/AGENTS.md). The `eliciting-requirements`
-   skill supports this step.
-3. **Implement behavior:** The `senior-developer` agent implements system
-   code, configurations, and dependencies to make the failing scenarios pass.
-4. **Document:** The `workflow-technical-writing` skill keeps the docs in
+The factory is spec-driven. Requirements are elicited and captured as
+executable specifications before any implementation work happens. The
+`eliciting-requirements` skill drives the specification phases. The workflow
+skills drive the implementation phases.
+
+1. **Elicit requirements:** When adding a feature, fixing a bug, or
+   modifying behavior, use the `eliciting-requirements` skill interactively
+   with the user to construct EARS rules.
+2. **Draft feature specifications:** Add each EARS rule as a `.feature` file
+   in `features/` named after a slugified version of the rule. Follow the
+   schema in [`features/AGENTS.md`](features/AGENTS.md).
+3. **Implement step definitions & property tests:** Create step definitions
+   under `features/steps/{given,when,then}/`, formulating invariant
+   properties with property-based testing. Verify that new scenarios fail
+   (Red phase) before implementing behavior.
+4. **Implement behavior:** Use the `workflow-software-development` skill.
+   The `senior-developer` agent implements system code, configurations, and
+   dependencies to make the failing scenarios pass.
+5. **Document:** The `workflow-technical-writing` skill keeps the docs in
    sync with the change. The `editor` agent fact-checks the result.
-5. **Review, audit, and gate:** The `workflow-software-review` skill reviews
-   the local diff in ordered passes. Unresolved critical or major findings
-   block completion. The `security` pass is part of that review.
+6. **Review, audit, and gate:** The `workflow-software-review` skill reviews
+   the change in ordered passes, including a security pass. Unresolved
+   critical or major findings block completion.

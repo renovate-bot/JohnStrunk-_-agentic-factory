@@ -83,8 +83,8 @@ the documentation claims about behavior, and the test evidence. Name the
 external requirement source it graded against.
 
 Use the review-document and comment format from `review-pr`. Do not use its
-Fetch or Invoke steps. Do not spawn the retired acceptance, code,
-compatibility, or security reviewers. Report findings under **Critical**,
+Fetch or Invoke steps. Do not spawn any additional review subagents
+beyond the passes defined in this skill. Report findings under **Critical**,
 **Major**, and **Minor**, with `file:line` evidence.
 
 ### Pass 2: Acceptance criteria and scope (`test-engineer`)

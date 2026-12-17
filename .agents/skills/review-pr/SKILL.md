@@ -40,8 +40,8 @@ requirement sources.
 ## 3. Invoke the review
 
 Follow the `workflow-software-review` skill in PR mode. Spawn the pass owners
-that `workflow-software-review` names. Do not spawn the retired acceptance,
-code, compatibility, or security reviewers.
+that `workflow-software-review` names. Do not spawn any additional review
+subagents beyond the passes defined in that skill.
 
 ## 4. Review document and comment format
 

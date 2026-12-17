@@ -1,6 +1,7 @@
 {
   // Vendored third-party skills are kept verbatim from upstream and are
-  // not linted.
+  // not linted. Rule relaxations remain in .markdownlint.yaml, which
+  // markdownlint-cli2 still applies.
   "ignores": [
     ".agents/skills/asd-ste100/**"
   ]
